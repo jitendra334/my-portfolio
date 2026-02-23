@@ -1,0 +1,31 @@
+<!-- Footer -->
+<footer class="footer bg-dark text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">
+                    &copy; 2024 {{ profile.name|default:"Portfolio" }}. All rights reserved.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <div class="social-links text-md-end mt-3 mt-md-0">
+                    {% if profile.github_url %}
+                        <a href="{{ profile.github_url }}" target="_blank" class="text-white me-3">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
+                    {% endif %}
+                    {% if profile.linkedin_url %}
+                        <a href="{{ profile.linkedin_url }}" target="_blank" class="text-white me-3">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                    {% endif %}
+                    {% if profile.email %}
+                        <a href="mailto:{{ profile.email }}" class="text-white">
+                            <i class="fas fa-envelope fa-lg"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

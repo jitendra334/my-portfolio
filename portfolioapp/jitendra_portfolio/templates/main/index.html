@@ -1,0 +1,507 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section id="home" class="hero-section d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-3">
+                        Hi, I'm <span class="text-primary">{{ profile.name|default:"Abhishek" }}</span>
+                    </h1>
+                    <h2 class="h3 text-muted mb-4">{{ profile.tagline|default:"Full Stack Developer" }}</h2>
+                    <p class="lead mb-4">{{ profile.about|default:"Passionate about creating amazing web experiences with clean code and modern technologies." }}</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary btn-lg me-3 hire-btn">
+                            <i class="fas fa-handshake me-2"></i>Hire Me
+                        </a>
+                        {% if profile.cv_file %}
+                        <a href="{% url 'main:download_cv' %}" target="_blank" class="btn btn-outline-primary btn-lg cv-btn">
+                            <i class="fas fa-download me-2"></i>View CV
+                        </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="social-links mt-4">
+                        {% if profile.github_url %}
+                        <a href="{{ profile.github_url }}" target="_blank" class="social-link me-3">
+                            <i class="fab fa-github fa-2x"></i>
+                        </a>
+                        {% endif %}
+                        {% if profile.linkedin_url %}
+                        <a href="{{ profile.linkedin_url }}" target="_blank" class="social-link me-3">
+                            <i class="fab fa-linkedin fa-2x"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="hero-image text-center">
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="profile-img">
+                    {% else %}
+                        <img src="{% static 'images/profile.jpg' %}" alt="Profile" class="profile-img">
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Get to know me better</p>
+                <div class="about-content">
+                    <p class="lead">{{ profile.about|default:"I'm a passionate full-stack developer with expertise in modern web technologies. I love creating efficient, scalable, and user-friendly applications that solve real-world problems." }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Education Background</h2>
+            <p class="section-subtitle">My academic journey</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="education-timeline">
+                    
+                    <!-- B.Tech - Current -->
+                    <div class="education-item current-education" data-aos="fade-right" data-aos-delay="100">
+                        <div class="education-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-date">
+                                <span class="badge bg-primary">2023 – 2027</span>
+                                <span class="badge bg-success ms-2">Current</span>
+                            </div>
+                            <h4 class="education-title">
+                                <i class="fas fa-university me-2 text-primary"></i>
+                                Bachelor of Technology (B.Tech)
+                            </h4>
+                            <div class="education-institution">
+                                <i class="fas fa-map-marker-alt me-2 text-secondary"></i>
+                                <strong>GITA Autonomous College, Bhubaneswar</strong>
+                            </div>
+                            <div class="education-grade mt-2">
+                                <span class="grade-badge">
+                                    <i class="fas fa-trophy me-1"></i>
+                                    Current CGPA: <strong>7.4</strong>
+                                </span>
+                            </div>
+                            <div class="education-description mt-3">
+                                <p>Currently pursuing Bachelor of Technology in Computer Science with exceptional academic performance. Gaining expertise in modern software development, web technologies, and programming methodologies.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12th Grade -->
+                    <div class="education-item" data-aos="fade-right" data-aos-delay="200">
+                        <div class="education-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-date">
+                                <span class="badge bg-secondary">Completed</span>
+                            </div>
+                            <h4 class="education-title">
+                                <i class="fas fa-book-open me-2 text-info"></i>
+                                Higher Secondary (12th Grade)
+                            </h4>
+                            <div class="education-institution">
+                                <i class="fas fa-map-marker-alt me-2 text-secondary"></i>
+                                <strong>Swadhin Residential College, Nimapara</strong>
+                            </div>
+                            <div class="education-grade mt-2">
+                                <span class="grade-badge">
+                                    <i class="fas fa-medal me-1"></i>
+                                    Secured: <strong>77.83%</strong>
+                                </span>
+                            </div>
+                            <div class="education-description mt-3">
+                                <p>Completed Higher Secondary education with Science stream, focusing on Mathematics, Physics, and Chemistry. Built strong analytical and problem-solving foundation for engineering studies.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10th Grade -->
+                    <div class="education-item" data-aos="fade-right" data-aos-delay="300">
+                        <div class="education-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="education-content">
+                            <div class="education-date">
+                                <span class="badge bg-secondary">Completed</span>
+                            </div>
+                            <h4 class="education-title">
+                                <i class="fas fa-school me-2 text-warning"></i>
+                                Secondary School (10th Grade)
+                            </h4>
+                            <div class="education-institution">
+                                <i class="fas fa-map-marker-alt me-2 text-secondary"></i>
+                                <strong>Pahanga Nodal High School, Pahanga</strong>
+                            </div>
+                            <div class="education-grade mt-2">
+                                <span class="grade-badge">
+                                    <i class="fas fa-star me-1"></i>
+                                    Secured: <strong>80%</strong>
+                                </span>
+                            </div>
+                            <div class="education-description mt-3">
+                                <p>Completed Secondary education with excellent academic performance. Developed strong foundation in core subjects including Mathematics, Science, and English communication.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="skills-section py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">🛠️ Technical Skills</h2>
+            <p class="section-subtitle">Technologies and tools I work with</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <!-- Technical Skills -->
+            <div class="col-lg-10">
+                <div class="row">
+                    
+                    <!-- Django Skill -->
+                    <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="skill-content">
+                                <h4 class="skill-title">Django</h4>
+                                <div class="skill-level">
+                                    <div class="skill-bar">
+                                        <div class="skill-progress django-progress" data-percentage="85%"></div>
+                                    </div>
+                                    <span class="skill-percentage">85%</span>
+                                </div>
+                                <p class="skill-description">
+                                    Proficient in building robust web applications using Python's popular framework. 
+                                    Experience with MVT architecture, ORM, authentication, and REST APIs.
+                                </p>
+                                <div class="skill-features">
+                                    <span class="feature-tag">Web Development</span>
+                                    <span class="feature-tag">REST APIs</span>
+                                    <span class="feature-tag">Authentication</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SQL Skill -->
+                    <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="skill-content">
+                                <h4 class="skill-title">SQL</h4>
+                                <div class="skill-level">
+                                    <div class="skill-bar">
+                                        <div class="skill-progress sql-progress" data-percentage="80%"></div>
+                                    </div>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <p class="skill-description">
+                                    Strong command over database design, querying, and optimization. 
+                                    Experience with complex joins, stored procedures, and performance tuning.
+                                </p>
+                                <div class="skill-features">
+                                    <span class="feature-tag">Database Design</span>
+                                    <span class="feature-tag">Query Optimization</span>
+                                    <span class="feature-tag">Data Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Java Skill -->
+                    <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fab fa-java"></i>
+                            </div>
+                            <div class="skill-content">
+                                <h4 class="skill-title">Core Java</h4>
+                                <div class="skill-level">
+                                    <div class="skill-bar">
+                                        <div class="skill-progress java-progress" data-percentage="95%"></div>
+                                    </div>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <p class="skill-description">
+                                    Solid understanding of object-oriented programming and Java fundamentals. 
+                                    Experience with collections, multithreading, and exception handling.
+                                </p>
+                                <div class="skill-features">
+                                    <span class="feature-tag">OOP Concepts</span>
+                                    <span class="feature-tag">Collections</span>
+                                    <span class="feature-tag">Multithreading</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JDBC Skill -->
+                    <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <div class="skill-content">
+                                <h4 class="skill-title">JDBC</h4>
+                                <div class="skill-level">
+                                    <div class="skill-bar">
+                                        <div class="skill-progress jdbc-progress" data-percentage="90%"></div>
+                                    </div>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <p class="skill-description">
+                                    Skilled in integrating Java applications with databases using Java Database Connectivity. 
+                                    Experience with connection pooling and prepared statements.
+                                </p>
+                                <div class="skill-features">
+                                    <span class="feature-tag">Database Integration</span>
+                                    <span class="feature-tag">Connection Pooling</span>
+                                    <span class="feature-tag">Data Access</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Additional Skills Summary -->
+                <div class="skills-summary mt-5" data-aos="fade-up" data-aos-delay="500">
+                    <div class="summary-card">
+                        <div class="summary-content">
+                            <h3 class="summary-title">
+                                <i class="fas fa-code me-2"></i>
+                                Technical Expertise Summary
+                            </h3>
+                            <p class="summary-description">
+                                I specialize in full-stack web development with a strong foundation in backend technologies. 
+                                My expertise spans from building scalable web applications with Django to designing efficient 
+                                database solutions with SQL. My Java skills complement my web development capabilities, 
+                                enabling me to work on diverse projects and integrate different technologies seamlessly.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-item"><i class="fab fa-python"></i> Python</span>
+                                <span class="tech-item"><i class="fab fa-js-square"></i> JavaScript</span>
+                                <span class="tech-item"><i class="fab fa-html5"></i> HTML5</span>
+                                <span class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-item"><i class="fab fa-git-alt"></i> Git</span>
+                                <span class="tech-item"><i class="fas fa-server"></i> REST APIs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="projects-section py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">What I've been working on</p>
+        </div>
+        
+        <div class="row">
+            <!-- Weather Forecasting App -->
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/weather_app.jpg' %}" alt="Weather Forecasting App">
+                    </div>
+                    <div class="project-content">
+                        <h5 class="project-title">Weather Forecasting App</h5>
+                        <p class="project-description">A sleek and functional interface for real-time weather updates and forecasts.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/abhishek/weather-app" target="_blank">
+                                <i class="fab fa-github me-1"></i>Code
+                            </a>
+                            <a href="https://weather-app-demo.com" target="_blank">
+                                <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ChronoView App -->
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/chronoview_app.jpg' %}" alt="ChronoView App">
+                    </div>
+                    <div class="project-content">
+                        <h5 class="project-title">ChronoView App</h5>
+                        <p class="project-description">A time-based data visualization or scheduling tool—clean, modern, and intuitive.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/abhishek/chronoview-app" target="_blank">
+                                <i class="fab fa-github me-1"></i>Code
+                            </a>
+                            <a href="https://chronoview-app-demo.com" target="_blank">
+                                <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio App -->
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/portfolio_app.jpg' %}" alt="Portfolio App">
+                    </div>
+                    <div class="project-content">
+                        <h5 class="project-title">Portfolio App</h5>
+                        <p class="project-description">A personal showcase of your skills and projects, designed with style and clarity.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">Bootstrap</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">CSS3</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/abhishek/portfolio-app" target="_blank">
+                                <i class="fab fa-github me-1"></i>Code
+                            </a>
+                            <a href="https://portfolio-app-demo.com" target="_blank">
+                                <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JDBC CRUD Operations -->
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{% static 'images/jdbc_crud.jpg' %}" alt="JDBC CRUD Operations">
+                    </div>
+                    <div class="project-content">
+                        <h5 class="project-title">JDBC CRUD Operations</h5>
+                        <p class="project-description">A backend-focused console or UI demonstrating Create, Read, Update, and Delete operations using Java and JDBC.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">JDBC</span>
+                            <span class="tech-tag">SQL</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/abhishek/jdbc-crud" target="_blank">
+                                <i class="fab fa-github me-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's work together</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <form method="post" action="{% url 'main:contact' %}" id="contact-form" class="contact-form" data-aos="fade-up">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ contact_form.name.id_for_label }}" class="form-label">{{ contact_form.name.label }}</label>
+                            {{ contact_form.name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ contact_form.email.id_for_label }}" class="form-label">{{ contact_form.email.label }}</label>
+                            {{ contact_form.email }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ contact_form.phone.id_for_label }}" class="form-label">{{ contact_form.phone.label }}</label>
+                        {{ contact_form.phone }}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="{{ contact_form.message.id_for_label }}" class="form-label">{{ contact_form.message.label }}</label>
+                        {{ contact_form.message }}
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
